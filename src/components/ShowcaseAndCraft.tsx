@@ -7,9 +7,12 @@ import {
   ORDER_STEPS,
   formatTaka,
 } from '../data/catalog';
+import { Locale, Translations } from '../data/i18n';
 import { OrderRecord } from '../types/store';
 
 interface ShowcaseAndCraftProps {
+  locale: Locale;
+  t: Translations['showcase'];
   onOpenFeaturedWork: () => void;
   orders: OrderRecord[];
   trackedOrderId: string | null;
@@ -17,6 +20,8 @@ interface ShowcaseAndCraftProps {
 }
 
 export function ShowcaseAndCraft({
+  locale,
+  t,
   onOpenFeaturedWork,
   orders,
   trackedOrderId,
@@ -52,18 +57,17 @@ export function ShowcaseAndCraft({
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-[600px]">
-              <p className="text-[12px] tracking-[0.18em] uppercase text-[#d4af37] mb-3">
-                #Chitromoy In Real Homes
+              <p className={`text-[12px] tracking-[0.18em] uppercase text-[#d4af37] mb-3 ${locale === 'bn' ? 'font-bn tracking-[0.04em] normal-case' : ''}`}>
+                {t.kicker}
               </p>
               <h2
-                className="font-display text-[36px] sm:text-[46px] font-medium text-[#f5f0e8] leading-[1.08]"
+                className={`font-medium text-[#f5f0e8] leading-[1.08] ${locale === 'bn' ? 'font-bn text-[32px] sm:text-[40px]' : 'font-display text-[36px] sm:text-[46px]'}`}
                 style={{ textWrap: 'balance' }}
               >
-                Styled Inside <span className="italic text-gold-gradient">Private Residences</span>
+                {t.titleStart} <span className={`${locale === 'bn' ? '' : 'italic'} text-gold-gradient`}>{t.titleAccent}</span>
               </h2>
-              <p className="mt-3 text-[15px] text-[#a8a296] leading-[1.6]">
-                Share a photograph of your finished wall to be featured in our seasonal collector
-                journal and receive insider exhibition privileges.
+              <p className={`mt-3 text-[15px] text-[#a8a296] leading-[1.6] ${locale === 'bn' ? 'font-bn' : ''}`}>
+                {t.subtitle}
               </p>
             </div>
             <p className="font-bn text-[15px] text-[#d7c598] max-w-[34ch]">
@@ -101,9 +105,9 @@ export function ShowcaseAndCraft({
               <button
                 type="button"
                 onClick={onOpenFeaturedWork}
-                className="btn-gold px-6 py-3 text-[12px] font-semibold tracking-[0.07em] rounded-sm inline-flex items-center gap-2 self-start sm:self-auto whitespace-nowrap cursor-pointer"
+                className={`btn-gold px-6 py-3 text-[12px] font-semibold tracking-[0.06em] rounded-sm inline-flex items-center gap-2 self-start sm:self-auto whitespace-nowrap cursor-pointer ${locale === 'bn' ? 'font-bn' : ''}`}
               >
-                <span>Shop This Piece</span>
+                <span>{t.shopPiece}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -152,14 +156,14 @@ export function ShowcaseAndCraft({
       <section className="py-20 md:py-24 bg-[#0c0c0f] border-y border-white/[0.07]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="max-w-[540px] mb-14">
-            <p className="text-[12px] tracking-[0.18em] uppercase text-[#d4af37] mb-3">
-              Why Collectors Choose Chitromoy
+            <p className={`text-[12px] tracking-[0.18em] uppercase text-[#d4af37] mb-3 ${locale === 'bn' ? 'font-bn tracking-[0.04em] normal-case' : ''}`}>
+              {t.whyKicker}
             </p>
             <h2
-              className="font-display text-[36px] sm:text-[44px] font-medium text-[#f5f0e8] leading-[1.1]"
+              className={`font-medium text-[#f5f0e8] leading-[1.1] ${locale === 'bn' ? 'font-bn text-[30px] sm:text-[38px]' : 'font-display text-[36px] sm:text-[44px]'}`}
               style={{ textWrap: 'balance' }}
             >
-              Built Like a Gallery Piece, <span className="italic text-gold-gradient">Priced for Home</span>
+              {t.whyTitleStart} <span className={`${locale === 'bn' ? '' : 'italic'} text-gold-gradient`}>{t.whyTitleAccent}</span>
             </h2>
           </div>
 
@@ -192,15 +196,14 @@ export function ShowcaseAndCraft({
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5">
-              <p className="text-[12px] tracking-[0.18em] uppercase text-[#d4af37] mb-3">
-                Concierge Fulfillment
+              <p className={`text-[12px] tracking-[0.18em] uppercase text-[#d4af37] mb-3 ${locale === 'bn' ? 'font-bn tracking-[0.04em] normal-case' : ''}`}>
+                {t.trackKicker}
               </p>
-              <h2 className="font-display text-[36px] sm:text-[42px] font-medium text-[#f5f0e8] leading-[1.1]">
-                Track Your Order
+              <h2 className={`font-medium text-[#f5f0e8] leading-[1.1] ${locale === 'bn' ? 'font-bn text-[30px] sm:text-[36px]' : 'font-display text-[36px] sm:text-[42px]'}`}>
+                {t.trackTitle}
               </h2>
-              <p className="mt-3 text-[15px] text-[#a8a296] leading-[1.6]">
-                Follow your piece from our 12-color printing press to solid wood joinery and
-                insured fragile courier delivery.
+              <p className={`mt-3 text-[15px] text-[#a8a296] leading-[1.6] ${locale === 'bn' ? 'font-bn' : ''}`}>
+                {t.trackSubtitle}
               </p>
 
               <form onSubmit={handleTrackSubmit} className="mt-7 flex gap-2.5">
@@ -210,16 +213,16 @@ export function ShowcaseAndCraft({
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="e.g. CH-7841"
+                    placeholder={t.trackPlaceholder}
                     aria-label="Enter order number"
                     className="w-full h-12 pl-10 pr-4 bg-[#121216] border border-white/[0.12] focus:border-[#d4af37] rounded-sm text-[14px] text-[#f5f0e8] placeholder:text-[#7f7a70] outline-none uppercase tracking-[0.04em]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="btn-gold h-12 px-6 rounded-sm text-[13px] font-semibold tracking-[0.06em] whitespace-nowrap cursor-pointer"
+                  className={`btn-gold h-12 px-6 rounded-sm text-[13px] font-semibold tracking-[0.06em] whitespace-nowrap cursor-pointer ${locale === 'bn' ? 'font-bn' : ''}`}
                 >
-                  Track
+                  {t.trackBtn}
                 </button>
               </form>
 

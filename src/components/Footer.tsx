@@ -1,9 +1,15 @@
 import { Mail, MessageCircle, Phone, X } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { POLICY_DOCUMENTS, STORE_CONTACT } from '../data/catalog';
+import { Locale, Translations } from '../data/i18n';
 import { PolicyDocument } from '../types/store';
 
-export function Footer() {
+interface FooterProps {
+  locale: Locale;
+  t: Translations['footer'];
+}
+
+export function Footer({ locale, t }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [activePolicy, setActivePolicy] = useState<PolicyDocument | null>(null);
@@ -26,11 +32,10 @@ export function Footer() {
                 CHITROMOY
               </p>
               <p className="font-bn mt-2 text-[14px] text-[#c9b270]">
-                আপনার দেয়ালে আভিজাত্যের ছোঁয়া
+                {t.tagline}
               </p>
-              <p className="mt-4 text-[13px] leading-[1.68] text-[#918b80] max-w-[34ch]">
-                Genuine kiln-dried wood frames, 12-color archival pigment prints, and museum float
-                glass crafted in Dhaka and delivered across Bangladesh.
+              <p className={`mt-4 text-[13px] leading-[1.68] text-[#918b80] max-w-[34ch] ${locale === 'bn' ? 'font-bn' : ''}`}>
+                {t.about}
               </p>
               <div className="mt-5 space-y-2 text-[13px] text-[#c7c1b6]">
                 <a
@@ -106,16 +111,15 @@ export function Footer() {
 
             {/* Newsletter */}
             <div className="lg:col-span-4">
-              <p className="text-[12px] tracking-[0.14em] uppercase text-[#e5c76b] mb-4">
-                Private Releases
+              <p className={`text-[12px] tracking-[0.14em] uppercase text-[#e5c76b] mb-4 ${locale === 'bn' ? 'font-bn tracking-[0.04em] normal-case' : ''}`}>
+                {t.releasesHeading}
               </p>
-              <p className="text-[13px] leading-[1.6] text-[#a8a296] mb-4">
-                Receive new edition releases, curated wall pairing guides, and subscriber-only
-                privileges.
+              <p className={`text-[13px] leading-[1.6] text-[#a8a296] mb-4 ${locale === 'bn' ? 'font-bn' : ''}`}>
+                {t.releasesBody}
               </p>
               {subscribed ? (
-                <p className="py-3 px-4 border border-[#d4af37]/40 bg-[#12100b] rounded-sm text-[13px] text-[#e5c76b]">
-                  You are on the list. Welcome to the Chitromoy Collector Circle.
+                <p className={`py-3 px-4 border border-[#d4af37]/40 bg-[#12100b] rounded-sm text-[13px] text-[#e5c76b] ${locale === 'bn' ? 'font-bn' : ''}`}>
+                  {t.joinedText}
                 </p>
               ) : (
                 <form onSubmit={handleSubscribe} className="flex gap-2">
@@ -124,15 +128,15 @@ export function Footer() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter email address"
+                    placeholder={t.emailPlaceholder}
                     aria-label="Email address for newsletter"
                     className="flex-1 min-w-0 h-11 px-3.5 bg-[#121216] border border-white/[0.12] focus:border-[#d4af37] rounded-sm text-[13px] text-[#f5f0e8] placeholder:text-[#7f7a70] outline-none"
                   />
                   <button
                     type="submit"
-                    className="btn-gold h-11 px-5 rounded-sm text-[12px] font-semibold tracking-[0.06em] whitespace-nowrap cursor-pointer"
+                    className={`btn-gold h-11 px-5 rounded-sm text-[12px] font-semibold tracking-[0.06em] whitespace-nowrap cursor-pointer ${locale === 'bn' ? 'font-bn' : ''}`}
                   >
-                    Join
+                    {t.joinBtn}
                   </button>
                 </form>
               )}
@@ -141,7 +145,7 @@ export function Footer() {
 
           {/* Bottom Copyright & Payment Methods */}
           <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#8d877c]">
-            <p>© 2026 CHITROMOY. All Rights Reserved. Crafted With Passion And Powered By Excellence.</p>
+            <p className={locale === 'bn' ? 'font-bn' : ''}>{t.copyright}</p>
             <div className="flex flex-wrap items-center gap-3 tracking-[0.06em] text-[11px] text-[#b9b2a4]">
               <span>COD</span>
               <span aria-hidden="true">·</span>

@@ -2,11 +2,14 @@ import { Heart, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ArtworkCategory, ArtworkItem } from '../types/store';
 import { CATEGORY_TABS, formatTaka } from '../data/catalog';
+import { Locale, Translations } from '../data/i18n';
 import { ArtworkSvg } from './ArtworkSvg';
 
 interface CollectionSectionProps {
   items: ArtworkItem[];
   wishlistIds: string[];
+  locale: Locale;
+  t: Translations['collections'];
   onToggleWishlist: (id: string) => void;
   onSelectArtwork: (item: ArtworkItem) => void;
   onQuickAdd: (item: ArtworkItem) => void;
@@ -15,6 +18,8 @@ interface CollectionSectionProps {
 export function CollectionSection({
   items,
   wishlistIds,
+  locale,
+  t,
   onToggleWishlist,
   onSelectArtwork,
   onQuickAdd,
@@ -47,18 +52,17 @@ export function CollectionSection({
         {/* Section Heading */}
         <div id="best-sellers" className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/[0.08] scroll-mt-28">
           <div className="max-w-[580px]">
-            <p className="text-[12px] tracking-[0.18em] uppercase text-[#d4af37] mb-3">
-              Curated Gallery Catalogue
+            <p className={`text-[12px] tracking-[0.18em] uppercase text-[#d4af37] mb-3 ${locale === 'bn' ? 'font-bn tracking-[0.04em] normal-case' : ''}`}>
+              {t.kicker}
             </p>
             <h2
-              className="font-display text-[36px] sm:text-[46px] font-medium text-[#f5f0e8] leading-[1.08]"
+              className={`text-[36px] sm:text-[46px] font-medium text-[#f5f0e8] leading-[1.08] ${locale === 'bn' ? 'font-bn text-[32px] sm:text-[40px]' : 'font-display'}`}
               style={{ textWrap: 'balance' }}
             >
-              Most Loved <span className="italic text-gold-gradient">& Best Sellers</span>
+              {t.titleStart} <span className={`${locale === 'bn' ? '' : 'italic'} text-gold-gradient`}>{t.titleAccent}</span>
             </h2>
-            <p className="mt-3 text-[15px] text-[#a8a296] leading-[1.6]">
-              Select any edition to customize solid wood finish, archival mat width, and wall scale
-              with live price calculation.
+            <p className={`mt-3 text-[15px] text-[#a8a296] leading-[1.6] ${locale === 'bn' ? 'font-bn' : ''}`}>
+              {t.subtitle}
             </p>
           </div>
 
@@ -70,7 +74,7 @@ export function CollectionSection({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search artwork or theme..."
+                placeholder={t.searchPlaceholder}
                 aria-label="Search artwork collection"
                 className="w-full h-11 pl-10 pr-9 bg-[#121216] border border-white/[0.1] focus:border-[#d4af37]/60 rounded-sm text-[13px] text-[#f5f0e8] placeholder:text-[#7f7a70] outline-none transition-colors"
               />
@@ -97,7 +101,7 @@ export function CollectionSection({
               }`}
             >
               <Heart className={`w-3.5 h-3.5 ${showWishlistOnly ? 'fill-current' : ''}`} />
-              <span>Saved</span>
+              <span className={locale === 'bn' ? 'font-bn' : ''}>{t.saved}</span>
               <span className="tabular-nums opacity-80">({wishlistIds.length})</span>
             </button>
           </div>
@@ -207,16 +211,16 @@ export function CollectionSection({
                       <button
                         type="button"
                         onClick={() => onSelectArtwork(item)}
-                        className="flex-1 py-2 text-[12px] font-medium tracking-[0.04em] bg-[#16161b]/95 text-[#f5f0e8] border border-white/[0.14] hover:border-[#d4af37]/60 rounded-sm transition-colors cursor-pointer"
+                        className={`flex-1 py-2 text-[12px] font-medium tracking-[0.04em] bg-[#16161b]/95 text-[#f5f0e8] border border-white/[0.14] hover:border-[#d4af37]/60 rounded-sm transition-colors cursor-pointer ${locale === 'bn' ? 'font-bn' : ''}`}
                       >
-                        Customize Frame
+                        {t.customize}
                       </button>
                       <button
                         type="button"
                         onClick={() => onQuickAdd(item)}
-                        className="flex-1 py-2 text-[12px] font-semibold tracking-[0.04em] bg-[#d4af37] text-[#09090b] hover:bg-[#e5c76b] rounded-sm transition-colors cursor-pointer"
+                        className={`flex-1 py-2 text-[12px] font-semibold tracking-[0.04em] bg-[#d4af37] text-[#09090b] hover:bg-[#e5c76b] rounded-sm transition-colors cursor-pointer ${locale === 'bn' ? 'font-bn' : ''}`}
                       >
-                        Quick Add
+                        {t.quickAdd}
                       </button>
                     </div>
                   </div>
@@ -243,7 +247,7 @@ export function CollectionSection({
 
                     <div className="mt-auto pt-3 flex items-baseline justify-between border-t border-white/[0.06] mt-3">
                       <span className="text-[14px] text-[#f5f0e8] tabular-nums">
-                        <span className="text-[#a8a296] text-[12px] mr-1.5">From</span>
+                        <span className={`text-[#a8a296] text-[12px] mr-1.5 ${locale === 'bn' ? 'font-bn' : ''}`}>{t.from}</span>
                         {formatTaka(item.basePrice)}
                       </span>
                       <span className="text-[12px] text-[#a8a296] tabular-nums">

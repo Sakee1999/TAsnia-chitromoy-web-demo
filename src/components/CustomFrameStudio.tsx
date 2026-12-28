@@ -13,8 +13,11 @@ import {
   computeArtworkPrice,
   formatTaka,
 } from '../data/catalog';
+import { Locale, Translations } from '../data/i18n';
 
 interface CustomFrameStudioProps {
+  locale: Locale;
+  t: Translations['custom'];
   onAddCustomFrame: (item: CartItem) => void;
 }
 
@@ -42,7 +45,7 @@ const WALL_MODES = [
   { id: 'gallery', label: 'Ivory Plaster', bg: 'bg-[#dfd8cc]', wallText: 'text-[#524d44]' },
 ] as const;
 
-export function CustomFrameStudio({ onAddCustomFrame }: CustomFrameStudioProps) {
+export function CustomFrameStudio({ locale, t, onAddCustomFrame }: CustomFrameStudioProps) {
   const [uploadedUrl, setUploadedUrl] = useState<string | null>(null);
   const [uploadedName, setUploadedName] = useState<string>('Custom Wall Memory');
   const [sampleIdx, setSampleIdx] = useState(0);
@@ -96,21 +99,17 @@ export function CustomFrameStudio({ onAddCustomFrame }: CustomFrameStudioProps) 
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="max-w-[640px] mb-12">
-          <p className="text-[12px] tracking-[0.18em] uppercase text-[#d4af37] mb-3">
-            Bespoke Framing Studio
+          <p className={`text-[12px] tracking-[0.18em] uppercase text-[#d4af37] mb-3 ${locale === 'bn' ? 'font-bn tracking-[0.04em] normal-case' : ''}`}>
+            {t.kicker}
           </p>
           <h2
-            className="font-display text-[36px] sm:text-[46px] font-medium text-[#f5f0e8] leading-[1.08]"
+            className={`font-medium text-[#f5f0e8] leading-[1.08] ${locale === 'bn' ? 'font-bn text-[32px] sm:text-[40px]' : 'font-display text-[36px] sm:text-[46px]'}`}
             style={{ textWrap: 'balance' }}
           >
-            Frame Your Own Photograph —{' '}
-            <span className="font-bn not-italic text-[28px] sm:text-[34px] text-[#e5c76b]">
-              আপনার ছবিতে ফ্রেম
-            </span>
+            {t.title}
           </h2>
-          <p className="mt-3 text-[15px] text-[#a8a296] leading-[1.6]">
-            Upload any portrait, wedding memory, or calligraphy file to preview it inside our solid
-            wood moulding and archival mat board before commissioning.
+          <p className={`mt-3 text-[15px] text-[#a8a296] leading-[1.6] ${locale === 'bn' ? 'font-bn' : ''}`}>
+            {t.subtitle}
           </p>
         </div>
 
@@ -338,8 +337,8 @@ export function CustomFrameStudio({ onAddCustomFrame }: CustomFrameStudioProps) 
             <div className="pt-5 border-t border-white/[0.08]">
               <div className="flex items-baseline justify-between mb-4">
                 <div>
-                  <p className="text-[12px] text-[#a8a296]">Commission Total</p>
-                  <p className="text-[11px] text-[#8d877c]">Includes 2mm glass & brass hanging kit</p>
+                  <p className={`text-[12px] text-[#a8a296] ${locale === 'bn' ? 'font-bn' : ''}`}>{t.commissionTotal}</p>
+                  <p className={`text-[11px] text-[#8d877c] ${locale === 'bn' ? 'font-bn' : ''}`}>{t.includesNote}</p>
                 </div>
                 <p className="font-display text-[32px] text-[#e5c76b] tabular-nums leading-none">
                   {formatTaka(customPrice)}
@@ -348,10 +347,10 @@ export function CustomFrameStudio({ onAddCustomFrame }: CustomFrameStudioProps) 
               <button
                 type="button"
                 onClick={handleAddCustom}
-                className="btn-gold w-full py-3.5 rounded-sm text-[13px] font-semibold tracking-[0.08em] flex items-center justify-center gap-2 cursor-pointer"
+                className={`btn-gold w-full py-3.5 rounded-sm text-[13px] font-semibold tracking-[0.06em] flex items-center justify-center gap-2 cursor-pointer ${locale === 'bn' ? 'font-bn' : ''}`}
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span>Add Custom Frame to Bag</span>
+                <span>{t.addBtn}</span>
               </button>
             </div>
           </div>

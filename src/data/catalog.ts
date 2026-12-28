@@ -9,13 +9,69 @@ import {
   PolicyDocument,
 } from '../types/store';
 
+export const BUNDLE_TIERS = [
+  { minUnits: 2, rate: 0.05, labelEn: 'Pair Privilege (5% Off)', labelBn: 'পেয়ার ছাড় (৫%)' },
+  { minUnits: 3, rate: 0.1, labelEn: 'Gallery Trio (10% Off)', labelBn: 'কম্বো ট্রিও (১০%)' },
+  { minUnits: 5, rate: 0.15, labelEn: 'Collector Wall (15% Off)', labelBn: 'কালেক্টর ওয়াল (১৫%)' },
+] as const;
+
+export function getBundleDiscountInfo(totalUnits: number) {
+  let activeTier: (typeof BUNDLE_TIERS)[number] | null = null;
+  let nextTier: (typeof BUNDLE_TIERS)[number] | null = null;
+
+  for (const tier of BUNDLE_TIERS) {
+    if (totalUnits >= tier.minUnits) {
+      activeTier = tier;
+    } else if (!nextTier) {
+      nextTier = tier;
+    }
+  }
+
+  return {
+    rate: activeTier?.rate ?? 0,
+    activeTier,
+    nextTier,
+    unitsToNext: nextTier ? nextTier.minUnits - totalUnits : 0,
+  };
+}
+
+export const FRAME_FINISH_SPECS: Record<
+  string,
+  { wood: string; wallPairing: string; sheen: string; lipProfile: string }
+> = {
+  obsidian: {
+    wood: 'Kiln-dried mahogany · Hand-rubbed ebony stain',
+    wallPairing: 'Ivory, warm greige, dark charcoal & travertine',
+    sheen: 'Dead matte (8° satin)',
+    lipProfile: '22mm architectural flat profile',
+  },
+  oak: {
+    wood: 'Solid Asian teak-oak · Natural beeswax seal',
+    wallPairing: 'Sage, warm white, olive plaster & slate',
+    sheen: 'Low organic luster (18°)',
+    lipProfile: '24mm soft bevel timber edge',
+  },
+  brass: {
+    wood: 'Hardwood core · Brushed champagne gold leaf',
+    wallPairing: 'Obsidian, emerald, navy & evening warm cove',
+    sheen: 'Brushed metallic satin (32°)',
+    lipProfile: '20mm slim gallery channel',
+  },
+  ivory: {
+    wood: 'Hardwood core · Multi-coat architectural gesso',
+    wallPairing: 'Dark walnut, moody teal, blush & concrete',
+    sheen: 'Chalky bone matte (10°)',
+    lipProfile: '22mm recessed crisp lip',
+  },
+};
+
 export const STORE_CONTACT = {
   phone: '+8801312332110',
   phoneRaw: '8801312332110',
   email: 'chitromoy@gmail.com',
   studioAddress: 'House 14, Road 7, Banani, Dhaka 1213, Bangladesh',
   discountThreshold: 3,
-  discountRate: 0.05,
+  discountRate: 0.1,
   freeShippingThreshold: 2500,
   insideDhakaShipping: 70,
   outsideDhakaShipping: 130,

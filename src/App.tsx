@@ -1,19 +1,23 @@
 import { useEffect, useState } from 'react';
 import { BagDrawer } from './components/BagDrawer';
 import { CollectionSection } from './components/CollectionSection';
+import { ComboWallBuilder } from './components/ComboWallBuilder';
 import { CustomFrameStudio } from './components/CustomFrameStudio';
 import { Footer } from './components/Footer';
+import { FrameCompareStudio } from './components/FrameCompareStudio';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { ShowcaseAndCraft } from './components/ShowcaseAndCraft';
 import { CATALOG, SEEDED_ORDERS, computeArtworkPrice } from './data/catalog';
-import { ArtworkItem, CartItem, OrderRecord } from './types/store';
+import { Locale, TRANSLATIONS } from './data/i18n';
+import { ArtworkItem, CartItem, FrameFinishId, OrderRecord } from './types/store';
 
 const STORAGE_KEYS = {
   cart: 'chitromoy_cart_v1',
   wishlist: 'chitromoy_wishlist_v1',
   orders: 'chitromoy_orders_v1',
+  locale: 'chitromoy_locale_v1',
 };
 
 function loadJson<T>(key: string, fallback: T): T {
@@ -27,9 +31,14 @@ function loadJson<T>(key: string, fallback: T): T {
 }
 
 export default function App() {
+  const [locale, setLocale] = useState<Locale>(() => {
+    const stored = loadJson<string>(STORAGE_KEYS.locale, 'en');
+    return stored === 'bn' ? 'bn' : 'en';
+  });
   const [showBanner, setShowBanner] = useState(true);
   const [bagOpen, setBagOpen] = useState(false);
   const [selectedArtwork, setSelectedArtwork] = useState<ArtworkItem | null>(null);
+  const [comboFinishId, setComboFinishId] = useState<FrameFinishId>('brass');
   const [cart, setCart] = useState<CartItem[]>(() => loadJson(STORAGE_KEYS.cart, []));
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
     loadJson(STORAGE_KEYS.wishlist, [])
@@ -39,6 +48,17 @@ export default function App() {
   );
   const [trackedOrderId, setTrackedOrderId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  const t = TRANSLATIONS[locale];
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.locale, JSON.stringify(locale));
+    } catch {
+      // Ignore storage errors
+    }
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   useEffect(() => {
     try {
@@ -89,7 +109,21 @@ export default function App() {
       }
       return [...prev, incoming];
     });
-    setToast(`Added "${incoming.title}" to your bag`);
+    setToast(
+      locale === 'bn'
+        ? `"${incoming.title}" ব্যাগে যোগ করা হয়েছে`
+        : `Added "${incoming.title}" to your bag`
+    );
+    setBagOpen(true);
+  };
+
+  const handleAddBundle = (bundleItems: CartItem[]) => {
+    setCart((prev) => [...prev, ...bundleItems]);
+    setToast(
+      locale === 'bn'
+        ? '৩-পিস কম্বো সেট ব্যাগে যোগ হয়েছে — ১০% ছাড় সক্রিয়'
+        : '3-Piece combo set added — 10% trio privilege applied'
+    );
     setBagOpen(true);
   };
 
@@ -161,22 +195,45 @@ export default function App() {
         onOpenBag={() => setBagOpen(true)}
         showBanner={showBanner}
         onDismissBanner={() => setShowBanner(false)}
+        locale={locale}
+        onLocaleChange={setLocale}
+        t={t}
       />
 
       <main>
-        <Hero hasBanner={showBanner} />
+        <Hero hasBanner={showBanner} locale={locale} t={t} />
 
         <CollectionSection
           items={CATALOG}
           wishlistIds={wishlistIds}
+          locale={locale}
+          t={t.collections}
           onToggleWishlist={handleToggleWishlist}
           onSelectArtwork={setSelectedArtwork}
           onQuickAdd={handleQuickAdd}
         />
 
-        <CustomFrameStudio onAddCustomFrame={handleAddToBag} />
+        <ComboWallBuilder
+          t={t.combo}
+          finishId={comboFinishId}
+          onFinishChange={setComboFinishId}
+          onAddBundle={handleAddBundle}
+        />
+
+        <FrameCompareStudio
+          t={t.compare}
+          onSelectFinishForCombo={setComboFinishId}
+        />
+
+        <CustomFrameStudio
+          locale={locale}
+          t={t.custom}
+          onAddCustomFrame={handleAddToBag}
+        />
 
         <ShowcaseAndCraft
+          locale={locale}
+          t={t.showcase}
           onOpenFeaturedWork={handleOpenFeaturedWork}
           orders={orders}
           trackedOrderId={trackedOrderId}
@@ -184,7 +241,7 @@ export default function App() {
         />
       </main>
 
-      <Footer />
+      <Footer locale={locale} t={t.footer} />
 
       <ProductDetailModal
         artwork={selectedArtwork}
@@ -197,6 +254,8 @@ export default function App() {
       <BagDrawer
         open={bagOpen}
         items={cart}
+        locale={locale}
+        t={t.bag}
         onClose={() => setBagOpen(false)}
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}

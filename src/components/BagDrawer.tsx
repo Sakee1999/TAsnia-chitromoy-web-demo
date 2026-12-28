@@ -1,19 +1,24 @@
 import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 import {
+  BUNDLE_TIERS,
   FRAME_FINISHES,
   MAT_STYLES,
   SIZE_OPTIONS,
   STORE_CONTACT,
   formatTaka,
   formatTakaCompact,
+  getBundleDiscountInfo,
 } from '../data/catalog';
+import { Locale, Translations } from '../data/i18n';
 import { CartItem, OrderRecord } from '../types/store';
 import { ArtworkSvg } from './ArtworkSvg';
 
 interface BagDrawerProps {
   open: boolean;
   items: CartItem[];
+  locale: Locale;
+  t: Translations['bag'];
   onClose: () => void;
   onUpdateQty: (key: string, delta: number) => void;
   onRemoveItem: (key: string) => void;
@@ -26,6 +31,8 @@ type DrawerStep = 'bag' | 'checkout' | 'confirmed';
 export function BagDrawer({
   open,
   items,
+  locale,
+  t,
   onClose,
   onUpdateQty,
   onRemoveItem,
@@ -63,8 +70,8 @@ export function BagDrawer({
 
   const totalUnits = items.reduce((sum, i) => sum + i.quantity, 0);
   const subtotal = items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
-  const qualifiesDiscount = totalUnits >= STORE_CONTACT.discountThreshold;
-  const discount = qualifiesDiscount ? Math.round(subtotal * STORE_CONTACT.discountRate) : 0;
+  const tierInfo = getBundleDiscountInfo(totalUnits);
+  const discount = Math.round(subtotal * tierInfo.rate);
   const afterDiscount = subtotal - discount;
   const qualifiesFreeShip = afterDiscount >= STORE_CONTACT.freeShippingThreshold;
   const shipping =
@@ -76,8 +83,8 @@ export function BagDrawer({
       ? STORE_CONTACT.insideDhakaShipping
       : STORE_CONTACT.outsideDhakaShipping;
   const total = afterDiscount + shipping;
-  const remainingForDiscount = Math.max(0, STORE_CONTACT.discountThreshold - totalUnits);
-  const discountProgress = Math.min(100, (totalUnits / STORE_CONTACT.discountThreshold) * 100);
+  const maxTierUnits = BUNDLE_TIERS[BUNDLE_TIERS.length - 1].minUnits;
+  const progressPercent = Math.min(100, (totalUnits / maxTierUnits) * 100);
 
   const handleCheckoutSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -144,12 +151,12 @@ export function BagDrawer({
                 <ArrowLeft className="w-4 h-4" />
               </button>
             )}
-            <h2 className="font-display text-[26px] text-[#f5f0e8] leading-none">
+            <h2 className={`text-[24px] text-[#f5f0e8] leading-none ${locale === 'bn' ? 'font-bn font-semibold text-[20px]' : 'font-display text-[26px]'}`}>
               {step === 'bag'
-                ? `Your Bag (${totalUnits})`
+                ? `${t.title} (${totalUnits})`
                 : step === 'checkout'
-                ? 'Delivery Details'
-                : 'Order Confirmed'}
+                ? t.checkoutTitle
+                : t.confirmedTitle}
             </h2>
           </div>
           <button
@@ -165,23 +172,42 @@ export function BagDrawer({
         {/* Bag View */}
         {step === 'bag' && (
           <>
-            {/* Multi-item automatic 5% privilege progress */}
-            <div className="px-6 py-3.5 bg-[#12100b] border-b border-[#d4af37]/15">
-              <div className="flex items-center justify-between text-[12px] mb-2">
-                <span className="text-[#e8d9b5]">
-                  {qualifiesDiscount
-                    ? 'Automatic 5% multi-work privilege unlocked'
-                    : `Add ${remainingForDiscount} more ${remainingForDiscount === 1 ? 'work' : 'works'} for 5% off`}
+            {/* Tiered Bundle Discount Progress (2 -> 5%, 3 -> 10%, 5 -> 15%) */}
+            <div className="px-6 py-4 bg-[#12100b] border-b border-[#d4af37]/15">
+              <div className="flex items-center justify-between gap-2 text-[12px] mb-2.5">
+                <span className={`text-[#e8d9b5] ${locale === 'bn' ? 'font-bn' : ''}`}>
+                  {tierInfo.activeTier
+                    ? `${locale === 'bn' ? tierInfo.activeTier.labelBn : tierInfo.activeTier.labelEn} — ${t.tierUnlocked}`
+                    : `Add ${tierInfo.unitsToNext} ${t.nextTierHint} 5% off`}
                 </span>
-                <span className="tabular-nums text-[#d4af37] font-medium">
-                  {totalUnits}/{STORE_CONTACT.discountThreshold}
-                </span>
+                {tierInfo.activeTier && tierInfo.nextTier && (
+                  <span className="text-[11px] text-[#c9b270] tabular-nums shrink-0">
+                    +{tierInfo.unitsToNext} → {Math.round(tierInfo.nextTier.rate * 100)}%
+                  </span>
+                )}
               </div>
-              <div className="h-[3px] w-full bg-white/[0.08] overflow-hidden rounded-full">
+
+              <div className="relative h-[4px] w-full bg-white/[0.1] rounded-full overflow-hidden">
                 <div
                   className="h-full bg-[#d4af37] transition-all duration-300"
-                  style={{ width: `${discountProgress}%` }}
+                  style={{ width: `${progressPercent}%` }}
                 />
+              </div>
+
+              <div className="mt-2.5 grid grid-cols-3 gap-1 text-[10px] tracking-[0.04em]">
+                {BUNDLE_TIERS.map((tier) => {
+                  const unlocked = totalUnits >= tier.minUnits;
+                  return (
+                    <div
+                      key={tier.minUnits}
+                      className={`tabular-nums ${
+                        unlocked ? 'text-[#e5c76b] font-semibold' : 'text-[#7e786e]'
+                      } ${tier.minUnits === 3 ? 'text-center' : tier.minUnits === 5 ? 'text-right' : 'text-left'}`}
+                    >
+                      {tier.minUnits} frames · {Math.round(tier.rate * 100)}% off
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -189,16 +215,18 @@ export function BagDrawer({
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
                   <ShoppingBag className="w-8 h-8 text-[#d4af37]/70 mb-4" />
-                  <p className="font-display text-[26px] text-[#f5f0e8]">Your bag is empty</p>
-                  <p className="mt-2 text-[14px] text-[#a8a296] max-w-[28ch]">
-                    Curate three or more pieces to receive an automatic 5% collector privilege.
+                  <p className={`text-[24px] text-[#f5f0e8] ${locale === 'bn' ? 'font-bn font-semibold' : 'font-display text-[26px]'}`}>
+                    {t.emptyTitle}
+                  </p>
+                  <p className={`mt-2 text-[14px] text-[#a8a296] max-w-[30ch] ${locale === 'bn' ? 'font-bn' : ''}`}>
+                    {t.emptyBody}
                   </p>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="btn-gold mt-6 px-6 py-3 text-[12px] font-semibold tracking-[0.06em] rounded-sm cursor-pointer"
+                    className={`btn-gold mt-6 px-6 py-3 text-[12px] font-semibold tracking-[0.06em] rounded-sm cursor-pointer ${locale === 'bn' ? 'font-bn' : ''}`}
                   >
-                    Explore Collection
+                    {t.exploreBtn}
                   </button>
                 </div>
               ) : (
@@ -278,38 +306,42 @@ export function BagDrawer({
             {items.length > 0 && (
               <div className="px-6 py-5 border-t border-white/[0.08] bg-[#0e0e11] space-y-2.5 shrink-0">
                 <div className="flex justify-between text-[13px] text-[#a8a296]">
-                  <span>Subtotal</span>
+                  <span className={locale === 'bn' ? 'font-bn' : ''}>{t.subtotal}</span>
                   <span className="tabular-nums text-[#f5f0e8]">{formatTaka(subtotal)}</span>
                 </div>
-                {discount > 0 && (
+                {discount > 0 && tierInfo.activeTier && (
                   <div className="flex justify-between text-[13px] text-[#e5c76b]">
-                    <span>Multi-Work Privilege (5%)</span>
+                    <span className={locale === 'bn' ? 'font-bn' : ''}>
+                      {locale === 'bn' ? tierInfo.activeTier.labelBn : tierInfo.activeTier.labelEn}
+                    </span>
                     <span className="tabular-nums">− {formatTaka(discount)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-[13px] text-[#a8a296]">
-                  <span>Insured Delivery</span>
+                  <span className={locale === 'bn' ? 'font-bn' : ''}>{t.delivery}</span>
                   <span className="tabular-nums text-[#f5f0e8]">
-                    {shipping === 0 ? 'Complimentary' : formatTaka(shipping)}
+                    {shipping === 0 ? t.complimentary : formatTaka(shipping)}
                   </span>
                 </div>
                 <div className="pt-2.5 border-t border-white/[0.08] flex justify-between items-baseline">
-                  <span className="text-[14px] font-medium text-[#f5f0e8]">Total</span>
+                  <span className={`text-[14px] font-medium text-[#f5f0e8] ${locale === 'bn' ? 'font-bn' : ''}`}>
+                    {t.total}
+                  </span>
                   <span className="font-display text-[28px] text-[#e5c76b] tabular-nums leading-none">
                     {formatTaka(total)}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#8d877c]">
+                <p className={`text-[11px] text-[#8d877c] ${locale === 'bn' ? 'font-bn' : ''}`}>
                   {qualifiesFreeShip
-                    ? 'Free nationwide delivery unlocked.'
-                    : `Add ${formatTakaCompact(STORE_CONTACT.freeShippingThreshold - afterDiscount)} more for complimentary delivery.`}
+                    ? t.freeShipUnlocked
+                    : `${formatTakaCompact(STORE_CONTACT.freeShippingThreshold - afterDiscount)} ${t.freeShipHint}`}
                 </p>
                 <button
                   type="button"
                   onClick={() => setStep('checkout')}
-                  className="btn-gold w-full py-3.5 mt-2 rounded-sm text-[13px] font-semibold tracking-[0.08em] cursor-pointer"
+                  className={`btn-gold w-full py-3.5 mt-2 rounded-sm text-[13px] font-semibold tracking-[0.06em] cursor-pointer ${locale === 'bn' ? 'font-bn' : ''}`}
                 >
-                  Proceed to Checkout
+                  {t.checkoutBtn}
                 </button>
               </div>
             )}
@@ -440,16 +472,18 @@ export function BagDrawer({
 
             <div className="px-6 py-5 border-t border-white/[0.08] bg-[#0e0e11] shrink-0">
               <div className="flex justify-between items-baseline mb-3">
-                <span className="text-[13px] text-[#a8a296]">Payable Total</span>
+                <span className={`text-[13px] text-[#a8a296] ${locale === 'bn' ? 'font-bn' : ''}`}>
+                  {t.payableTotal}
+                </span>
                 <span className="font-display text-[28px] text-[#e5c76b] tabular-nums leading-none">
                   {formatTaka(total)}
                 </span>
               </div>
               <button
                 type="submit"
-                className="btn-gold w-full py-3.5 rounded-sm text-[13px] font-semibold tracking-[0.08em] cursor-pointer"
+                className={`btn-gold w-full py-3.5 rounded-sm text-[13px] font-semibold tracking-[0.06em] cursor-pointer ${locale === 'bn' ? 'font-bn' : ''}`}
               >
-                Confirm Order
+                {t.confirmOrderBtn}
               </button>
             </div>
           </form>
@@ -481,6 +515,12 @@ export function BagDrawer({
                   {confirmedOrder.address}
                 </span>
               </div>
+              {confirmedOrder.discount > 0 && (
+                <div className="flex justify-between text-[#e5c76b]">
+                  <span>Bundle Savings</span>
+                  <span className="tabular-nums">− {formatTaka(confirmedOrder.discount)}</span>
+                </div>
+              )}
               <div className="flex justify-between pt-2 border-t border-white/[0.06]">
                 <span className="text-[#9c968b]">Total Payable</span>
                 <span className="text-[#e5c76b] font-semibold tabular-nums">
