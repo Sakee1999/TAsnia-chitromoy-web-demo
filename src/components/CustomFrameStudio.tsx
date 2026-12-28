@@ -1,5 +1,8 @@
 import { ImagePlus, RotateCcw, ShoppingBag, Upload } from 'lucide-react';
 import { ChangeEvent, useMemo, useRef, useState } from 'react';
+import purpleBlossomImg from '../assets/images/art_purple_blossom_1798482473321.jpg';
+import coastalVoyageImg from '../assets/images/art_coastal_voyage_1798482473947.jpg';
+import oceanicGoldImg from '../assets/images/art_oceanic_gold_1798482476574.jpg';
 import {
   ArtworkSizeId,
   CartItem,
@@ -25,17 +28,17 @@ const SAMPLE_PHOTOS = [
   {
     id: 'sample-blossom',
     label: 'Gold Blossom',
-    url: '/src/assets/images/art_purple_blossom_1798482473321.jpg',
+    url: purpleBlossomImg,
   },
   {
     id: 'sample-voyage',
     label: 'Coastal Ship',
-    url: '/src/assets/images/art_coastal_voyage_1798482473947.jpg',
+    url: coastalVoyageImg,
   },
   {
     id: 'sample-ocean',
     label: 'Oceanic Swirl',
-    url: '/src/assets/images/art_oceanic_gold_1798482476574.jpg',
+    url: oceanicGoldImg,
   },
 ];
 

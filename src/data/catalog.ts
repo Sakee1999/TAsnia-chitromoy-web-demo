@@ -1,3 +1,12 @@
+import heroObsidianImg from '../assets/images/hero_obsidian_trio_1798482473448.jpg';
+import livingShowcaseImg from '../assets/images/art_living_showcase_1798482475522.jpg';
+import purpleBlossomImg from '../assets/images/art_purple_blossom_1798482473321.jpg';
+import coastalVoyageImg from '../assets/images/art_coastal_voyage_1798482473947.jpg';
+import yellowBlossomImg from '../assets/images/art_yellow_blossom_1798482474588.jpg';
+import oceanicGoldImg from '../assets/images/art_oceanic_gold_1798482476574.jpg';
+import metallicTriptychImg from '../assets/images/art_metallic_triptych_1798486295571.jpg';
+import sacredCalligraphyImg from '../assets/images/art_sacred_calligraphy_1798486296179.jpg';
+import obsidianArchImg from '../assets/images/art_obsidian_arch_1798486296666.jpg';
 import {
   ArtworkCategory,
   ArtworkItem,
@@ -154,8 +163,8 @@ export const STORE_CONTACT = {
   outsideDhakaShipping: 130,
 };
 
-export const HERO_IMAGE = '/src/assets/images/hero_obsidian_trio_1798482473448.jpg';
-export const LIVING_SHOWCASE_IMAGE = '/src/assets/images/art_living_showcase_1798482475522.jpg';
+export const HERO_IMAGE = heroObsidianImg;
+export const LIVING_SHOWCASE_IMAGE = livingShowcaseImg;
 
 export const CATEGORY_TABS: { id: ArtworkCategory; label: string }[] = [
   { id: 'all', label: 'All Works' },
@@ -229,7 +238,7 @@ export const CATALOG: ArtworkItem[] = [
     collection: 'Botanical & Gold Leaf',
     categories: ['best-sellers', 'floral'],
     basePrice: 399,
-    image: '/src/assets/images/art_purple_blossom_1798482473321.jpg',
+    image: purpleBlossomImg,
     editionNote: 'Best Seller',
     description:
       'Rich amethyst blossoms sweep across a luminous hammered gold-leaf field. Printed on our 12-color archival fine art engine and sealed beneath optical-grade glass inside a genuine hardwood frame.',
@@ -248,7 +257,7 @@ export const CATALOG: ArtworkItem[] = [
     collection: 'Abstract Relief',
     categories: ['best-sellers', 'abstract'],
     basePrice: 399,
-    image: '/src/assets/images/art_oceanic_gold_1798482476574.jpg',
+    image: oceanicGoldImg,
     editionNote: 'Collector Favorite',
     description:
       'Deep abyssal teal and obsidian ridges interwoven with 24k metallic gold leaf stippling. Designed to command evening living rooms and executive studies under warm recessed lighting.',
@@ -267,7 +276,7 @@ export const CATALOG: ArtworkItem[] = [
     collection: 'Maritime Heritage',
     categories: ['best-sellers', 'landscape'],
     basePrice: 399,
-    image: '/src/assets/images/art_coastal_voyage_1798482473947.jpg',
+    image: coastalVoyageImg,
     description:
       'A classic tall-masted vessel navigating sunlit emerald swells. Crisp museum white matting draws depth from the sea spray while honoring traditional gallery proportions.',
     materials: 'Hand-rubbed ebony hardwood · Acid-free ivory mat · Clear float glass',
@@ -285,7 +294,7 @@ export const CATALOG: ArtworkItem[] = [
     collection: 'Botanical & Gold Leaf',
     categories: ['best-sellers', 'floral'],
     basePrice: 399,
-    image: '/src/assets/images/art_yellow_blossom_1798482474588.jpg',
+    image: yellowBlossomImg,
     description:
       'Amber-gold florals suspended against moody slate-teal mist. Brings luminous warmth to neutral interiors, dining foyers, and reading corners without visual clutter.',
     materials: 'Solid teak-oak timber · Archival museum pigment · Ready-to-hang brass wire',
@@ -303,7 +312,7 @@ export const CATALOG: ArtworkItem[] = [
     collection: 'Residence Signature',
     categories: ['best-sellers', 'abstract'],
     basePrice: 599,
-    image: '/src/assets/images/art_living_showcase_1798482475522.jpg',
+    image: livingShowcaseImg,
     editionNote: 'Gallery Edition',
     description:
       'Sweeping veins of royal indigo, warm ivory marble, and liquid champagne gold. Our most requested focal statement for modern Dhaka apartments and penthouse lounges.',
@@ -322,6 +331,7 @@ export const CATALOG: ArtworkItem[] = [
     collection: 'Curated Combo Sets',
     categories: ['combo', 'floral', 'abstract'],
     basePrice: 1099,
+    image: metallicTriptychImg,
     svgVariant: 'triptych',
     editionNote: '3-Frame Set',
     description:
@@ -341,6 +351,7 @@ export const CATALOG: ArtworkItem[] = [
     collection: 'Islamic Heritage',
     categories: ['islamic', 'abstract'],
     basePrice: 499,
+    image: sacredCalligraphyImg,
     svgVariant: 'calligraphy',
     editionNote: 'Signature Piece',
     description:
@@ -360,6 +371,7 @@ export const CATALOG: ArtworkItem[] = [
     collection: 'Curated Combo Sets',
     categories: ['combo', 'abstract'],
     basePrice: 1149,
+    image: obsidianArchImg,
     svgVariant: 'noir-geometry',
     editionNote: '2-Frame Set',
     description:
@@ -383,7 +395,7 @@ export const COLLECTOR_REVIEWS: CollectorReview[] = [
     quote:
       'The wood joinery and anti-reflective glass look indistinguishable from an imported gallery piece. Our living room finally feels complete under warm evening lights.',
     outcome: 'Ordered a matching dining room pair 10 days later.',
-    image: '/src/assets/images/art_living_showcase_1798482475522.jpg',
+    image: livingShowcaseImg,
   },
   {
     id: 'rev-2',
@@ -394,7 +406,7 @@ export const COLLECTOR_REVIEWS: CollectorReview[] = [
     quote:
       'Packaging arrived completely intact in Chattogram with corner guards and bubble armor. The texture depth printed in 12 colors genuinely fools guests into thinking it is hand-painted.',
     outcome: 'Delivered in 48 hours via safe courier.',
-    image: '/src/assets/images/art_oceanic_gold_1798482476574.jpg',
+    image: oceanicGoldImg,
   },
   {
     id: 'rev-3',
@@ -405,7 +417,7 @@ export const COLLECTOR_REVIEWS: CollectorReview[] = [
     quote:
       'I was worried online frame shops would use cheap plastic moulding. Chitromoy sent genuine solid wood with a clean brass hanger attached — unboxed and on my wall in three minutes.',
     outcome: 'Rated 5/5 for timber finish and color vibrancy.',
-    image: '/src/assets/images/art_purple_blossom_1798482473321.jpg',
+    image: purpleBlossomImg,
   },
 ];
 
@@ -424,7 +436,7 @@ export const SEEDED_ORDERS: OrderRecord[] = [
         key: 'seed-1',
         productId: 'oceanic-gold-swirl',
         title: 'Oceanic Gold Swirl',
-        image: '/src/assets/images/art_oceanic_gold_1798482476574.jpg',
+        image: oceanicGoldImg,
         finish: 'obsidian',
         size: '18x24',
         mat: 'wide',
@@ -452,7 +464,7 @@ export const SEEDED_ORDERS: OrderRecord[] = [
         key: 'seed-2',
         productId: 'royal-purple-blossom',
         title: 'Royal Purple Blossom Tree',
-        image: '/src/assets/images/art_purple_blossom_1798482473321.jpg',
+        image: purpleBlossomImg,
         finish: 'oak',
         size: '12x18',
         mat: 'slim',
