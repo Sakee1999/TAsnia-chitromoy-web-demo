@@ -315,6 +315,11 @@ export function ShowcaseAndCraft({
                   <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#a8a296]">
                     <span>
                       Recipient: <strong className="text-[#e6dfd3] font-medium">{matchedOrder.customerName}</strong> · {matchedOrder.address}
+                      {matchedOrder.gift?.enabled && (
+                        <span className="ml-2 text-[#e5c76b]">
+                          · Gold-Foil Gift Wrapped{matchedOrder.gift.hidePricesOnSlip ? ' (Prices Hidden)' : ''}
+                        </span>
+                      )}
                     </span>
                     <span className="uppercase tracking-[0.06em] text-[#c9b270]">
                       {matchedOrder.paymentMethod === 'cod'

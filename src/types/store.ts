@@ -65,6 +65,26 @@ export interface CartItem {
   isCustom?: boolean;
 }
 
+export type GiftWrapStyleId = 'obsidian-gold' | 'ivory-champagne' | 'emerald-brass';
+
+export type GiftOccasionId =
+  | 'housewarming'
+  | 'wedding'
+  | 'eid'
+  | 'anniversary'
+  | 'birthday'
+  | 'custom';
+
+export interface GiftOptions {
+  enabled: boolean;
+  wrapStyle: GiftWrapStyleId;
+  occasion: GiftOccasionId;
+  recipientName: string;
+  senderName: string;
+  message: string;
+  hidePricesOnSlip: boolean;
+}
+
 export interface OrderRecord {
   orderId: string;
   placedAt: string;
@@ -77,6 +97,8 @@ export interface OrderRecord {
   items: CartItem[];
   subtotal: number;
   discount: number;
+  giftFee?: number;
+  gift?: GiftOptions;
   shipping: number;
   total: number;
   statusStep: number; // 0: Confirmed, 1: Crafting & Framing, 2: Quality Inspected, 3: Out for Delivery, 4: Delivered

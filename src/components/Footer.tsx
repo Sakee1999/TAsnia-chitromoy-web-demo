@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, Phone, X } from 'lucide-react';
+import { Mail, Phone, X } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { POLICY_DOCUMENTS, STORE_CONTACT } from '../data/catalog';
 import { Locale, Translations } from '../data/i18n';
@@ -162,17 +162,6 @@ export function Footer({ locale, t }: FooterProps) {
           </div>
         </div>
       </footer>
-
-      {/* Discreet WhatsApp Concierge button */}
-      <a
-        href={`https://wa.me/${STORE_CONTACT.phoneRaw}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with Chitromoy concierge on WhatsApp"
-        className="fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-[#12100b]/95 border border-[#d4af37]/50 text-[#e5c76b] hover:bg-[#d4af37] hover:text-[#09090b] shadow-[0_12px_32px_rgba(0,0,0,0.6)] flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
-      >
-        <MessageCircle className="w-5 h-5" />
-      </a>
 
       {/* Policy Modal */}
       {activePolicy && (

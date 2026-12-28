@@ -65,6 +65,83 @@ export const FRAME_FINISH_SPECS: Record<
   },
 };
 
+export const GIFT_WRAP_FEE = 150;
+
+export const GIFT_WRAP_STYLES = [
+  {
+    id: 'obsidian-gold' as const,
+    nameEn: 'Obsidian & Gold Foil',
+    nameBn: 'অবসিডিয়ান ও গোল্ড ফয়েল',
+    paperBg: '#111114',
+    ribbonHex: '#d4af37',
+    cardText: '#f5f0e8',
+    cardAccent: '#e5c76b',
+  },
+  {
+    id: 'ivory-champagne' as const,
+    nameEn: 'Ivory & Champagne',
+    nameBn: 'আইভরি ও শ্যাম্পেইন',
+    paperBg: '#efeae0',
+    ribbonHex: '#b89128',
+    cardText: '#1c1915',
+    cardAccent: '#8c6b17',
+  },
+  {
+    id: 'emerald-brass' as const,
+    nameEn: 'Emerald & Brass',
+    nameBn: 'এমেরাল্ড ও ব্রাস',
+    paperBg: '#0f231e',
+    ribbonHex: '#d4af37',
+    cardText: '#f2efe9',
+    cardAccent: '#e5c76b',
+  },
+];
+
+export const GIFT_OCCASION_PRESETS = [
+  {
+    id: 'housewarming' as const,
+    labelEn: 'Housewarming',
+    labelBn: 'গৃহপ্রবেশ',
+    msgEn: 'May your new home always be filled with warmth, calm light, and lasting joy.',
+    msgBn: 'আপনার নতুন ঘর সর্বদা শান্তি, উষ্ণ আলো ও আনন্দে ভরে থাকুক।',
+  },
+  {
+    id: 'wedding' as const,
+    labelEn: 'Wedding',
+    labelBn: 'শুভ বিবাহ',
+    msgEn: 'Wishing you a lifetime of grace, shared memories, and beauty inside your home.',
+    msgBn: 'আপনাদের নতুন জীবনের প্রতিটি দিন ভালোবাসা ও সৌন্দর্যে ভরে উঠুক।',
+  },
+  {
+    id: 'eid' as const,
+    labelEn: 'Eid Mubarak',
+    labelBn: 'ঈদ মোবারক',
+    msgEn: 'Eid Mubarak! Sending warmest wishes and timeless beauty for your family space.',
+    msgBn: 'ঈদ মোবারক! আপনার ও আপনার পরিবারের জন্য রইল আন্তরিক শুভেচ্ছা ও ভালোবাসা।',
+  },
+  {
+    id: 'anniversary' as const,
+    labelEn: 'Anniversary',
+    labelBn: 'বিবাহবার্ষিকী',
+    msgEn: 'Celebrating another luminous chapter together. May your home always reflect your love.',
+    msgBn: 'একসাথে কাটানো আরও একটি সুন্দর বছরের শুভেচ্ছা। ভালোবাসা চিরস্থায়ী হোক।',
+  },
+  {
+    id: 'birthday' as const,
+    labelEn: 'Birthday',
+    labelBn: 'জন্মদিন',
+    msgEn: 'Wishing you a year filled with inspiration, serene mornings, and joyful moments.',
+    msgBn: 'শুভ জন্মদিন! আপনার আগামী প্রতিটি দিন হোক আনন্দ ও সফলতায় উজ্জ্বল।',
+  },
+  {
+    id: 'custom' as const,
+    labelEn: 'Custom Note',
+    labelBn: 'নিজের বার্তা',
+    msgEn: '',
+    msgBn: '',
+  },
+];
+
 export const STORE_CONTACT = {
   phone: '+8801312332110',
   phoneRaw: '8801312332110',

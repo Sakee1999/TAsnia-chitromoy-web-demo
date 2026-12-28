@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { ArInitialConfig, ArSizeVisualizer } from './components/ArSizeVisualizer';
 import { BagDrawer } from './components/BagDrawer';
 import { CollectionSection } from './components/CollectionSection';
 import { ComboWallBuilder } from './components/ComboWallBuilder';
+import { ConciergeWidget } from './components/ConciergeWidget';
 import { CustomFrameStudio } from './components/CustomFrameStudio';
 import { Footer } from './components/Footer';
 import { FrameCompareStudio } from './components/FrameCompareStudio';
@@ -48,6 +50,13 @@ export default function App() {
   );
   const [trackedOrderId, setTrackedOrderId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [arOpen, setArOpen] = useState(false);
+  const [arConfig, setArConfig] = useState<ArInitialConfig | null>(null);
+
+  const handleOpenAr = (config: ArInitialConfig) => {
+    setArConfig(config);
+    setArOpen(true);
+  };
 
   const t = TRANSLATIONS[locale];
 
@@ -218,6 +227,7 @@ export default function App() {
           finishId={comboFinishId}
           onFinishChange={setComboFinishId}
           onAddBundle={handleAddBundle}
+          onOpenAr={handleOpenAr}
         />
 
         <FrameCompareStudio
@@ -249,6 +259,15 @@ export default function App() {
         onClose={() => setSelectedArtwork(null)}
         onToggleWishlist={handleToggleWishlist}
         onAddToBag={handleAddToBag}
+        onOpenAr={handleOpenAr}
+      />
+
+      <ArSizeVisualizer
+        open={arOpen}
+        locale={locale}
+        initialConfig={arConfig}
+        onClose={() => setArOpen(false)}
+        onAddToBag={handleAddBundle}
       />
 
       <BagDrawer
@@ -262,6 +281,8 @@ export default function App() {
         onPlaceOrder={handlePlaceOrder}
         onTrackOrder={handleTrackOrder}
       />
+
+      <ConciergeWidget locale={locale} />
 
       {/* Quiet bottom-left toast confirmation */}
       {toast && (

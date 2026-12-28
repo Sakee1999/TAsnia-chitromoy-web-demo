@@ -1,4 +1,4 @@
-import { Check, Heart, Minus, Plus, ShieldCheck, ShoppingBag, X } from 'lucide-react';
+import { Camera, Check, Heart, Minus, Plus, ShieldCheck, ShoppingBag, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArtworkItem,
@@ -15,6 +15,7 @@ import {
   formatTaka,
 } from '../data/catalog';
 import { ArtworkSvg } from './ArtworkSvg';
+import { ArInitialConfig } from './ArSizeVisualizer';
 
 interface ProductDetailModalProps {
   artwork: ArtworkItem | null;
@@ -22,6 +23,7 @@ interface ProductDetailModalProps {
   onClose: () => void;
   onToggleWishlist: (id: string) => void;
   onAddToBag: (item: CartItem) => void;
+  onOpenAr: (config: ArInitialConfig) => void;
 }
 
 export function ProductDetailModal({
@@ -30,6 +32,7 @@ export function ProductDetailModal({
   onClose,
   onToggleWishlist,
   onAddToBag,
+  onOpenAr,
 }: ProductDetailModalProps) {
   const [finishId, setFinishId] = useState<FrameFinishId>('obsidian');
   const [sizeId, setSizeId] = useState<ArtworkSizeId>('12x18');
@@ -132,6 +135,24 @@ export function ProductDetailModal({
               <span>Selected: {activeFinish.name}</span>
               <span className="tabular-nums">SKU {artwork.sku}</span>
             </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                onOpenAr({
+                  artworkIds: [artwork.id],
+                  finish: finishId,
+                  size: sizeId,
+                  mat: matId,
+                  count: 1,
+                });
+                onClose();
+              }}
+              className="mt-4 w-full py-2.5 px-4 border border-[#d4af37]/40 bg-[#12100b] hover:bg-[#d4af37]/15 text-[#e5c76b] text-[12px] font-medium tracking-[0.05em] rounded-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <Camera className="w-3.5 h-3.5" />
+              <span>Preview Exact Size in AR Camera</span>
+            </button>
           </div>
 
           {/* Right Contiguous Purchase Module */}

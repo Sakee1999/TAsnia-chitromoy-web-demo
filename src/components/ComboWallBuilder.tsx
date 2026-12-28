@@ -1,4 +1,4 @@
-import { Check, RefreshCw, ShoppingBag } from 'lucide-react';
+import { Camera, Check, RefreshCw, ShoppingBag } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   CATALOG,
@@ -16,12 +16,14 @@ import {
   MatStyleId,
 } from '../types/store';
 import { ArtworkSvg } from './ArtworkSvg';
+import { ArInitialConfig } from './ArSizeVisualizer';
 
 interface ComboWallBuilderProps {
   t: Translations['combo'];
   finishId: FrameFinishId;
   onFinishChange: (id: FrameFinishId) => void;
   onAddBundle: (items: CartItem[]) => void;
+  onOpenAr: (config: ArInitialConfig) => void;
 }
 
 const CURATED_TRIOS: [string, string, string][] = [
@@ -63,6 +65,7 @@ export function ComboWallBuilder({
   finishId,
   onFinishChange,
   onAddBundle,
+  onOpenAr,
 }: ComboWallBuilderProps) {
   const [slotIds, setSlotIds] = useState<[string, string, string]>(CURATED_TRIOS[0]);
   const [activeSlot, setActiveSlot] = useState<0 | 1 | 2>(1);
@@ -147,14 +150,33 @@ export function ComboWallBuilder({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={handleShuffle}
-            className="self-start lg:self-auto px-4 py-2.5 text-[12px] font-medium tracking-[0.05em] border border-[#d4af37]/40 text-[#e5c76b] hover:bg-[#d4af37]/12 rounded-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            <span>{t.shuffleBtn}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+            <button
+              type="button"
+              onClick={() =>
+                onOpenAr({
+                  artworkIds: [...slotIds],
+                  finish: finishId,
+                  size: sizeId,
+                  mat: matId,
+                  count: 3,
+                })
+              }
+              className="px-4 py-2.5 text-[12px] font-medium tracking-[0.05em] bg-[#14120c] border border-[#d4af37]/55 text-[#e5c76b] hover:bg-[#d4af37] hover:text-[#09090b] rounded-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <Camera className="w-3.5 h-3.5" />
+              <span>Preview in AR</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleShuffle}
+              className="px-4 py-2.5 text-[12px] font-medium tracking-[0.05em] border border-white/[0.14] text-[#e6dfd3] hover:border-[#d4af37]/45 hover:text-[#e5c76b] rounded-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>{t.shuffleBtn}</span>
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
