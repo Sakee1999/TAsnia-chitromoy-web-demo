@@ -1,0 +1,6 @@
+{
+  "name": "Chitromoy — Luxury Glass-Framed Wall Art",
+  "description": "Ultra-premium solid wood and museum glass framed wall art boutique in Bangladesh featuring obsidian-and-gold gallery collections, a bespoke custom frame studio, and nationwide delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
